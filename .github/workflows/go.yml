@@ -31,8 +31,10 @@ jobs:
         uses: actions/setup-go@v7
         with:
           # `.x`, not go-version-file: setup-go would read go.mod's version as an exact patch and
-          # stay on it, missing standard library security fixes govulncheck then reports.
+          # stay on it, missing standard library security fixes govulncheck then reports. check-latest:
+          # without it setup-go takes the runner's preinstalled patch, which lags new releases.
           go-version: '1.27.x'
+          check-latest: true
           cache: true
           cache-dependency-path: go.sum
 
@@ -91,6 +93,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: stable
+          check-latest: true
           cache: true
           cache-dependency-path: go.sum
 
